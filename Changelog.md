@@ -1,0 +1,50 @@
+# 更新日志
+
+## v2.3.0（当前）
+
+- 反垃圾评论插件 `qingmo-antispam`（间隔 / IP 限频 / 链接上限 / 关键词·邮箱·昵称黑名单 / 最短长度，命中给出原因）
+- 回复提醒：点“回复”发楼中楼时给被回复者发邮件（`qm_notify_reply`）
+- 评论邮箱必填（前后端双重校验）+ cookie 记忆昵称/邮箱/主页自动预填
+- 评论归属地完善：国家码国旗 + 运营商，悬停显示完整 IP（`comment-geo`）
+- SEO 插件 `qingmo-seo`：canonical / Open Graph / Twitter Card / 文章 JSON-LD，设置页可生成 `sitemap.xml`
+- RSS 增强：全文 `content:encoded` + 作者 / 分类 / 标签 / 更新时间 / atom self
+- 页脚自定义：站点设置 `footer_extra`（HTML，输出到每个页面底部）
+- 后台改为左侧边栏布局（仿 WordPress），当前页高亮，窄屏自动折叠
+- `qm_head` 附带页面上下文；`qm_comment_data` 支持通过 `$GLOBALS['qm_comment_error']` 给出拒绝原因
+
+## v2.2.0
+
+- 评论归属地插件 `comment-geo`（轻墨版 Easy Location：记录 IP + 在线查归属地 + 本地缓存）
+- 核心新增评论扩展点：`qm_comment_data`（写入前过滤器）、`qm_comment_meta`（渲染动作）
+- 在线更新：后台「系统更新」检查 GitHub 最新提交并一键覆盖站点（自动跳过 data/uploads/.git），支持自定义 zip 直链
+- 引入版本常量 `QM_VERSION`
+
+## v2.1.x
+
+### v2.1.1
+
+- 修复 PHP 8.2 下 SMTP 类动态属性弃用警告（显式声明 `lastReply`），加固连接失败路径
+
+### v2.1.0
+
+- 插件后台设置页机制：启用且自带 `admin.php` 的插件在插件市场出现「设置」入口
+- 页脚备案 / 侧栏公告文案改为后台填写（`admin.php` 示例）
+- 文章置顶插件 `qingmo-sticky`
+- 核心新增列表/后台扩展点：`qm_posts_list`、`qm_post_row_actions`、`qm_admin_posts_head`、后台文章列表 `[置顶]` 徽章
+
+## v2.0.0
+
+- 全新界面：现代卡片主题（浅/深色一键切换，跟随系统偏好）
+- 三模式文章编辑器：Markdown（实时预览）/ 可视化 / HTML；图片拖拽/粘贴上传
+- 请求内数据缓存（更快、更省内存）
+- 评论重构：嵌套回复（3 层）、表情快捷输入、`@提及`、站长新评论邮件
+- 本地主题市场 / 插件市场（无需联网，一键启用）
+- 友链系统（后台增删改 + 前台卡片 + 侧栏）
+- 文章页脚：标题 / 链接 / 作者 / 使用协议（后台可配）
+- 邮件：内置轻量 SMTP 客户端（SSL/STARTTLS/AUTH LOGIN、PLAIN）
+- 安全与体验：登录防会话固定、CSRF、`gen-test.php` CLI 保护、`data/.htaccess` 现代写法、缺失 mbstring 兼容层
+- 内置主题：default / paper / modern / sakura；内置示例插件若干
+
+## v1.x
+
+- 纯文件骨架：文章 / 分类 / 标签 / 评论审核 / 搜索 / 归档 / 分页 / RSS / 阅读计数 / 复古 UI / 响应式
