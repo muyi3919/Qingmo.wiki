@@ -99,6 +99,30 @@ if ($ok) echo '<div class="msg success">' . e($ok) . '</div>';
 - `qingmo-seo`：`qm_head`（带上下文）+ 生成 sitemap.xml
 - `qingmo-antispam`：`qm_comment_data` 拦截示例
 
+## 扩展评论表情包（v2.3.1）
+
+表情列表通过过滤器暴露（参考 Argon 的 `argon_emotion_list`）：
+
+```php
+add_filter('qm_emotion_list', 'my_emotions');
+function my_emotions($list) {
+    $list[] = [
+        'groupname' => '小恐龙',
+        'description' => '示例图片表情组',
+        'list' => [
+            ['type' => 'text', 'text' => '(≧ω≦)', 'title' => '开心'],
+            ['type' => 'sticker', 'code' => 'dino-joy',
+             'src' => site_base_url() . '/assets/stickers/dino/1.png', 'title' => '小恐龙开心'],
+        ],
+    ];
+    return $list;
+}
+```
+
+- `text`：`text` 为插入的字符串（颜文字 / emoji）；
+- `sticker`：`src` 为图片地址、`code` 为不带冒号的代码——访客输入 `:dino-joy:` 就会在评论里渲染成图片（未知代码原样保留）；
+- 表情实现与默认组见 `includes/emotions.php`。
+
 ## 踩坑清单
 
 1. 过滤器忘记 `return` → 内容消失；

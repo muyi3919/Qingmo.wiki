@@ -1,5 +1,12 @@
 # 更新日志
 
+## v2.3.1
+
+- RSS 2.0 规范修正：统一 XML 转义（修复 `&amp;amp;` 双重转义）、CDATA 安全处理 `]]>`
+- 新增 Atom 1.0 订阅源：`/atom.php`（feed/entry 全要素 + 全文 `content`）
+- `rss.php` / `atom.php` 均加 `no-cache` 头 → 发布后实时可抓
+- 评论表情包：可折叠面板（默认收起）；内置「颜文字 / Emoji」两组，插件用 `qm_emotion_list` 过滤器可追加 `text` / `sticker` 表情（sticker 以 `:code:` 渲染）
+
 ## v2.3.0（当前）
 
 - 反垃圾评论插件 `qingmo-antispam`（间隔 / IP 限频 / 链接上限 / 关键词·邮箱·昵称黑名单 / 最短长度，命中给出原因）

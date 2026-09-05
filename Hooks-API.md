@@ -18,6 +18,7 @@
 | `qm_footer` | 动作 | 页脚区 | — |
 | `qm_post_content` | 过滤器 | 单篇文章正文输出前 | `$content, $post` |
 | `qm_post_footer` | 过滤器 | 文章页脚（标题/链接/作者/协议） | `$html, $post` |
+| `qm_emotion_list` | 过滤器 | 评论表情列表（默认组 → 追加/覆盖） | `$list`（EmotionArray） |
 
 ### 列表 / 后台（v2.1+）
 
@@ -54,6 +55,7 @@
 - `e($str)`：HTML 转义（输出用户内容必用）
 - `make_summary($html, $len)`：去标签截摘要
 - `md_to_html($md)`：Markdown → HTML（内置轻量渲染）
+- 表情包（v2.3.1）：`qm_get_emotions()` / `qm_emotion_picker_html()` / `qm_emotions_render_html()`（`includes/emotions.php`）
 - `format_date($ts)` / `slugify($str)`
 - `render_post_footer($post)`：文章页脚 HTML
 
