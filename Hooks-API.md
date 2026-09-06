@@ -14,6 +14,7 @@
 |------|------|------|---------|
 | `qm_head` | 动作 | 前台 `<head>`（v2.2 起附带上下文） | `$ctx`：`title/page/id/url` |
 | `qm_sidebar` | 动作 | 侧栏所有小部件之后 | — |
+| `qm_sidebar_top` | 动作 | **侧栏顶部、分类之前**（v2.3.4） | — |
 | `qm_sidebar_links` | 动作 | 侧栏“链接”列表内 | — |
 | `qm_footer` | 动作 | 页脚区 | — |
 | `qm_post_content` | 过滤器 | 单篇文章正文输出前 | `$content, $post` |
@@ -56,6 +57,8 @@
 - `make_summary($html, $len)`：去标签截摘要
 - `md_to_html($md)`：Markdown → HTML（内置轻量渲染）
 - 表情包（v2.3.1）：`qm_get_emotions()` / `qm_emotion_picker_html()` / `qm_emotions_render_html()`（`includes/emotions.php`）
+- 头像（v2.4）：`qm_avatar_url($email, $size)` —— Cravatar/Gravatar 头像地址（邮箱 md5）
+- 友链（v2.4）：`get_links_ordered()` —— 按名称或随机返回友链（受设置 `links_order` 影响）
 - `format_date($ts)` / `slugify($str)`
 - `render_post_footer($post)`：文章页脚 HTML
 
