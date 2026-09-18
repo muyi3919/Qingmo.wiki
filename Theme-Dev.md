@@ -7,8 +7,12 @@
 ```text
 themes/主题名/
 ├── theme.php   # 名片（返回数组）
-└── style.css   # 决定前台样式的样式表
+├── style.css   # 决定前台样式的样式表
+├── script.js   # 可选：主题自带 JS（v2.9.0+，在 </body> 前以 defer 加载）
+└── header.js   # 可选：需要尽早执行的脚本（v2.9.0+，加载在 <head>）
 ```
+
+> 也支持放在 `assets/` 下：`assets/script.js`、`assets/header.js`；页脚脚本还可用 `theme.js` 作为文件名。`default` 主题不加载主题 JS。
 
 `theme.php` 示例：
 
@@ -21,6 +25,25 @@ return [
     'author' => '你',
     // 支持深色模式则加：'dark_support' => 1,
 ];
+```
+
+## 主题自带 JS（v2.9.0+）
+
+- 把脚本放进主题目录即可，**不需要改核心模板**：
+  - `script.js`（或 `theme.js`、`assets/script.js`）→ 每个页面 `</body>` 前加载，带 `defer`，不阻塞渲染
+  - `header.js`（或 `assets/header.js`）→ 加载在 `<head>` 里，适合埋点/需要在渲染前执行的逻辑
+- 输出地址自动带版本号（`?v=QM_VERSION`），发版后自动破缓存
+- 主题 JS 只在前台页面输出；后台不加载
+- 页面里核心已经提供的 JS（评论表情面板、图片灯箱、免刷新轮询）与主题 JS 各自独立，互不影响
+
+`script.js` 示例：
+
+```js
+(function () {
+    'use strict';
+    // 例：给 html 打个标记，方便 CSS 针对“有 JS”的情况做样式
+    document.documentElement.setAttribute('data-theme-js', 'mytheme');
+})();
 ```
 
 ## CSS 路由规则
