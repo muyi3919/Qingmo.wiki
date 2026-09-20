@@ -29,6 +29,7 @@ return [
 
 ## 主题自带 JS（v2.9.0+）
 
+- 也可以在 `theme.php` 里**声明任意文件名**：`'js' => 'petals.js'`（页脚）或 `'js_head' => ['a.js','b.js']`（头部），字符串或数组都支持
 - 把脚本放进主题目录即可，**不需要改核心模板**：
   - `script.js`（或 `theme.js`、`assets/script.js`）→ 每个页面 `</body>` 前加载，带 `defer`，不阻塞渲染
   - `header.js`（或 `assets/header.js`）→ 加载在 `<head>` 里，适合埋点/需要在渲染前执行的逻辑

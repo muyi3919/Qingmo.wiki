@@ -1,6 +1,6 @@
 # 轻墨 (Qingmo) 文档 Wiki
 
-> **轻墨** 是一套纯文件博客系统：不用数据库、不用框架，解压即用。当前版本 **v2.8.2**（[GitHub 仓库](https://github.com/muyi3919/Qingmo) · [更新日志](Changelog.md)）。
+> **轻墨** 是一套纯文件博客系统：不用数据库、不用框架，解压即用。当前版本 **v2.9.0**（[GitHub 仓库](https://github.com/muyi3919/Qingmo) · [更新日志](Changelog.md)）。
 
 ## 快速开始
 
